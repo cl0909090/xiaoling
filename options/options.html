@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>小零 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <defs><linearGradient id="op-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5BE9E9"/><stop offset="100%" stop-color="#9D7BFF"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="14" fill="url(#op-g)"/>
+        <circle cx="16" cy="16" r="6" fill="#0B1020"/>
+        <circle cx="16" cy="16" r="3" fill="#5BE9E9"/>
+      </svg>
+    </div>
+    <h1>小零 · 设置</h1>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button data-tab="providers" class="active">AI 配置</button>
+      <button data-tab="general">通用</button>
+      <button data-tab="about">关于</button>
+    </nav>
+
+    <section id="tab-providers" class="tab active">
+      <div class="row">
+        <button class="btn primary" id="add-profile">+ 新增配置</button>
+        <select id="profile-select"></select>
+        <button class="btn ghost" id="del-profile">删除</button>
+      </div>
+      <div class="grid">
+        <label><span>配置名称</span><input id="p-name" type="text" /></label>
+        <label><span>提供商</span><select id="p-provider"></select></label>
+        <label><span>Base URL</span><input id="p-baseURL" type="text" /></label>
+        <label><span>API Key</span><input id="p-apiKey" type="password" autocomplete="off" /></label>
+        <label><span>模型</span><input id="p-model" type="text" list="p-model-list" /><datalist id="p-model-list"></datalist></label>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="p-save">保存</button>
+        <button class="btn ghost" id="p-test">测试连通性</button>
+        <span id="p-status" class="status"></span>
+      </div>
+    </section>
+
+    <section id="tab-general" class="tab">
+      <label class="row">
+        <input type="checkbox" id="s-autoInject" />
+        <span>网页自动注入选区光标</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="s-tts" />
+        <span>朗读 AI 回答</span>
+      </label>
+      <div class="row">
+        <button class="btn primary" id="s-save">保存设置</button>
+        <span id="s-status" class="status"></span>
+      </div>
+    </section>
+
+    <section id="tab-about" class="tab">
+      <h2>小零</h2>
+      <p>你的浏览器 AI 助手</p>
+      <ul>
+        <li>支持多家 AI 服务商</li>
+        <li>语音输入</li>
+        <li>网页内容理解、总结、翻译</li>
+        <li>选区提问 · TTS 朗读</li>
+      </ul>
+      <p class="muted">所有数据均存于本地浏览器,不上传任何服务器。</p>
+    </section>
+  </main>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

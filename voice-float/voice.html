@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>语音输入 · 小零</title>
+  <link rel="stylesheet" href="voice.css" />
+</head>
+<body>
+  <div class="voice-float">
+    <header>
+      <span class="dot"></span>
+      <span class="title">语音听写</span>
+      <button class="close" id="close">×</button>
+    </header>
+
+    <div class="visualizer" id="visualizer">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="text" id="text" contenteditable="true" data-placeholder="说点什么..."></div>
+
+    <div class="actions">
+      <button class="btn ghost" id="cancel">取消</button>
+      <button class="btn primary" id="confirm">确认</button>
+    </div>
+  </div>
+  <script src="voice.js"></script>
+</body>
+</html>

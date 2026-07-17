@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小零</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5BE9E9"/>
+              <stop offset="100%" stop-color="#9D7BFF"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14" fill="url(#brand-g)"/>
+          <circle cx="16" cy="16" r="6" fill="#0B1020"/>
+          <circle cx="16" cy="16" r="3" fill="#5BE9E9"/>
+        </svg>
+        <span class="brand-name">小零</span>
+      </div>
+      <div class="topbar-right">
+        <select id="model-select" class="model-select" title="切换模型"></select>
+        <button class="icon-btn" id="btn-new" title="新对话">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-history" title="历史">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" title="设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 上下文条 -->
+    <div class="context-bar" id="context-bar" hidden>
+      <span class="ctx-icon">🌐</span>
+      <div class="ctx-info">
+        <div class="ctx-title" id="ctx-title">—</div>
+        <div class="ctx-url" id="ctx-url"></div>
+      </div>
+      <button class="ctx-toggle" id="ctx-toggle" title="切换包含上下文">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+      </button>
+    </div>
+
+    <!-- 消息流 -->
+    <main class="messages" id="messages">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-logo">
+          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <defs>
+              <linearGradient id="empty-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5BE9E9"/>
+                <stop offset="100%" stop-color="#9D7BFF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="28" fill="url(#empty-g)" opacity="0.3"/>
+            <circle cx="32" cy="32" r="14" fill="url(#empty-g)"/>
+            <circle cx="32" cy="32" r="6" fill="#0B1020"/>
+          </svg>
+        </div>
+        <h2>你好,我是小零</h2>
+        <p>可以问我任何问题,或选一段网页文字让我解释</p>
+        <div class="quick-grid">
+          <button class="quick" data-q="总结这个网页">总结网页</button>
+          <button class="quick" data-q="给我这个网页的大纲">网页大纲</button>
+          <button class="quick" data-q="提取这个网页的 5 个关键要点">关键要点</button>
+          <button class="quick" data-q="把这个网页翻译成中文">翻译成中文</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 输入栏 -->
+    <footer class="input-bar">
+      <div class="input-row">
+        <textarea id="input" rows="1" placeholder="输入你的问题... (Shift+Enter 换行)"></textarea>
+        <button class="icon-btn mic" id="btn-mic" title="语音输入">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="icon-btn send" id="btn-send" title="发送 (Enter)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="input-foot">
+        <span class="hint" id="hint">Enter 发送 · Shift+Enter 换行</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 设置抽屉 -->
+  <div class="drawer-mask" id="drawer-mask" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <header class="drawer-head">
+      <h2>设置</h2>
+      <button class="icon-btn" id="drawer-close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- 历史抽屉 -->
+  <div class="drawer-mask" id="history-mask" hidden></div>
+  <aside class="drawer" id="history-drawer" hidden>
+    <header class="drawer-head">
+      <h2>历史对话</h2>
+      <button class="icon-btn" id="history-close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="history-body"></div>
+  </aside>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

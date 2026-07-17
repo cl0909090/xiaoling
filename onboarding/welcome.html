@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>欢迎使用小零</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+  <div class="bg-aurora"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5BE9E9" />
+              <stop offset="100%" stop-color="#9D7BFF" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="url(#g)" />
+          <circle cx="32" cy="32" r="14" fill="#0B1020" />
+          <circle cx="32" cy="32" r="6" fill="#5BE9E9" />
+          <circle cx="44" cy="22" r="3" fill="#FF4D8F" />
+        </svg>
+      </div>
+      <h1>小零</h1>
+      <p class="subtitle">你的浏览器贴身智能助手</p>
+    </header>
+
+    <section class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <div class="text">
+          <h3>选择 AI 服务</h3>
+          <p>支持 OpenAI、Claude、Gemini、DeepSeek、通义、文心、智谱、Kimi、豆包、Ollama 等</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <div class="text">
+          <h3>填入 API Key</h3>
+          <p>仅保存在本地浏览器,绝不上传任何服务器</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <div class="text">
+          <h3>开始提问</h3>
+          <p>点击工具栏图标,或对网页选中文字唤起小光标</p>
+        </div>
+      </div>
+    </section>
+
+    <form id="config-form" class="config">
+      <h2>配置你的 AI</h2>
+
+      <label class="field">
+        <span>AI 提供商</span>
+        <select id="provider"></select>
+      </label>
+
+      <label class="field">
+        <span>Base URL</span>
+        <input id="baseURL" type="text" placeholder="https://api.openai.com/v1" />
+      </label>
+
+      <label class="field">
+        <span>API Key</span>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      </label>
+
+      <label class="field">
+        <span>模型</span>
+        <div class="custom-select" id="model-wrap">
+          <button type="button" class="custom-select-btn" id="model-btn">
+            <span class="custom-select-label">选择模型</span>
+            <svg class="custom-select-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="custom-select-drop" id="model-drop"></div>
+        </div>
+      </label>
+
+      <div class="actions">
+        <button type="button" id="test-btn" class="btn ghost">测试连通性</button>
+        <button type="submit" class="btn primary">完成,开始使用</button>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <details class="advanced">
+        <summary>高级选项(可选)</summary>
+        <label class="field inline">
+          <input type="checkbox" id="autoInject" checked />
+          <span>网页上自动注入选区光标</span>
+        </label>
+      </details>
+    </form>
+
+    <footer class="foot">
+      <a id="open-options" href="#">高级设置</a>
+    </footer>
+  </main>
+
+  <script src="welcome.js" type="module"></script>
+</body>
+</html>

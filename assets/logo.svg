@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5BE9E9"/>
+      <stop offset="50%" stop-color="#9D7BFF"/>
+      <stop offset="100%" stop-color="#FF4D8F"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#131A36"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#5BE9E9" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#5BE9E9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 背景圆形 -->
+  <circle cx="64" cy="64" r="60" fill="url(#g2)"/>
+  <circle cx="64" cy="64" r="60" fill="url(#glow)"/>
+  <!-- 主体圆环 -->
+  <circle cx="64" cy="64" r="42" fill="url(#g1)"/>
+  <!-- 内核 -->
+  <circle cx="64" cy="64" r="22" fill="url(#g2)"/>
+  <!-- 中心点 -->
+  <circle cx="64" cy="64" r="10" fill="#5BE9E9"/>
+  <!-- 装饰光点 -->
+  <circle cx="92" cy="40" r="4" fill="#FF4D8F"/>
+  <circle cx="36" cy="88" r="3" fill="#9D7BFF"/>
+  <!-- 边框 -->
+  <circle cx="64" cy="64" r="60" fill="none" stroke="rgba(91,233,233,0.3)" stroke-width="1.5"/>
+</svg>

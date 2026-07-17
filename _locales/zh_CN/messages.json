@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "小零",
+    "description": "Extension display name"
+  },
+  "extDescription": {
+    "message": "你的浏览器 AI 助手 - 支持多家 AI、网页总结、选区提问",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "打开小零",
+    "description": "Action button tooltip"
+  }
+}

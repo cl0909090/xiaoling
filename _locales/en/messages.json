@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "XiaoQ",
+    "description": "Extension display name"
+  },
+  "extDescription": {
+    "message": "Your in-browser AI assistant - multi-provider, page summary, selection Q&A, web search",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Open XiaoQ",
+    "description": "Action button tooltip"
+  }
+}

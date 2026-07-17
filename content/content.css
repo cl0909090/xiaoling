@@ -1,0 +1,287 @@
+/* 选区光标与迷你输入框 - 注入网页的样式 */
+
+.xiaoling-lens,
+.xiaoling-mini,
+.xiaoling-result {
+  position: fixed;
+  z-index: 2147483646;
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #F4F6FB;
+  box-sizing: border-box;
+}
+
+.xiaoling-lens {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(11, 16, 32, 0.85);
+  border: 1.5px solid rgba(91, 233, 233, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 6px 24px rgba(91, 233, 233, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  animation: lensPop 0.15s ease-out;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes lensPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.xiaoling-lens:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 8px 30px rgba(91, 233, 233, 0.4),
+    0 0 0 6px rgba(91, 233, 233, 0.15);
+}
+
+.xiaoling-lens svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.xiaoling-lens.dismiss {
+  animation: lensFade 0.3s ease forwards;
+}
+
+@keyframes lensFade {
+  to { opacity: 0; transform: scale(0.8); }
+}
+
+.xiaoling-mini {
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  background: rgba(11, 16, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 10px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  animation: miniPop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes miniPop {
+  from { transform: translateY(8px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.xiaoling-mini .mini-context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 8px;
+  font-size: 12px;
+  color: rgba(184, 192, 214, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 8px;
+}
+
+.xiaoling-mini .mini-context .quote {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: italic;
+  color: #5BE9E9;
+}
+
+.xiaoling-mini .mini-context .close {
+  background: transparent;
+  border: none;
+  color: rgba(184, 192, 214, 0.6);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.xiaoling-mini .mini-context .close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F6FB;
+}
+
+.xiaoling-mini .mini-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.xiaoling-mini textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #F4F6FB;
+  font-family: inherit;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  min-height: 28px;
+  max-height: 100px;
+  line-height: 1.4;
+  padding: 6px 4px;
+}
+
+.xiaoling-mini textarea::placeholder {
+  color: rgba(184, 192, 214, 0.5);
+}
+
+.xiaoling-mini button {
+  background: transparent;
+  border: none;
+  color: rgba(184, 192, 214, 0.9);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.xiaoling-mini button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F6FB;
+}
+
+.xiaoling-mini button.send {
+  background: linear-gradient(135deg, #5BE9E9, #9D7BFF);
+  color: #0B1020;
+}
+
+.xiaoling-mini button.send:hover {
+  transform: scale(1.05);
+}
+
+.xiaoling-mini button.recording {
+  background: rgba(255, 77, 143, 0.2);
+  color: #FF4D8F;
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 143, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 77, 143, 0); }
+}
+
+.xiaoling-result {
+  width: 420px;
+  max-width: calc(100vw - 24px);
+  max-height: 320px;
+  background: rgba(11, 16, 32, 0.94);
+  border: 1px solid rgba(91, 233, 233, 0.3);
+  border-radius: 16px;
+  padding: 14px 16px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: miniPop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.xiaoling-result .result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(91, 233, 233, 0.9);
+}
+
+.xiaoling-result .result-head .actions {
+  display: flex;
+  gap: 4px;
+}
+
+.xiaoling-result .result-head .actions button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(184, 192, 214, 0.8);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.xiaoling-result .result-head .actions button:hover {
+  background: rgba(91, 233, 233, 0.1);
+  color: #5BE9E9;
+}
+
+.xiaoling-result .result-body {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #F4F6FB;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.xiaoling-result .result-body::-webkit-scrollbar { width: 4px; }
+.xiaoling-result .result-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
+
+.xiaoling-result .result-body pre {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.xiaoling-result .result-body code {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+.xiaoling-result .result-body p { margin: 0 0 8px; }
+.xiaoling-result .result-body h1,
+.xiaoling-result .result-body h2,
+.xiaoling-result .result-body h3 { margin: 10px 0 6px; }
+
+.xiaoling-result .typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.xiaoling-result .typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(91, 233, 233, 0.7);
+  animation: lensTyping 1.2s infinite;
+}
+
+.xiaoling-result .typing span:nth-child(2) { animation-delay: 0.2s; }
+.xiaoling-result .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes lensTyping {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
